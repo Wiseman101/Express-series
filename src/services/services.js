@@ -2,7 +2,7 @@ const { findAll, findById, create, updateTask, deleteTask } = require("../models
 
 
 const getTasks = () => {
-    findAll();
+    return findAll();
 } 
 
 const getTaskById = (id) => {
@@ -51,7 +51,7 @@ const deleteOneTask = (id) => {
         throw err;
     }
 
-    return deleteTask(id);
+    return deleted;
 }
 
 module.exports = {getTasks,getTaskById,createTask, updateOneTask,deleteOneTask}

@@ -4,6 +4,7 @@ const { createTask, getTaskById, updateOneTask, getTasks, deleteOneTask } = requ
 const readAll = (req,res) => {
     res.json({
         success : true,
+        Done : false,
         data : getTasks()
     });
 }
@@ -35,7 +36,7 @@ const update = (req,res,next) => {
     try {
         res.json({
             success : true,
-            data : updateOneTask(req.params.id, req.body)
+            data : updateOneTask(parseInt(req.params.id), req.body)
         })
     } catch (err) {
         (next (err));
@@ -44,10 +45,9 @@ const update = (req,res,next) => {
 
 const deleteOne = (req,res, next) => {
     try {
-        res.status(204).json({
-            success:true,
-            message : `Deleted task id ${deleteOneTask(req.params.id)}`
-        })
+        const id = parseInt(req.params.id);
+        deleteOneTask(id);
+        res.status(204).send();
     } catch (err) {
         (next (err))
     }

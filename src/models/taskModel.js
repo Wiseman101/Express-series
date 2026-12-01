@@ -2,6 +2,7 @@ const db = require("../config/db");
 
 const findAll = () => {
     return db.tasks;
+
 }
 
 const findById = (id) => {
@@ -21,7 +22,8 @@ const create = (data) => {
 }
 
 const updateTask = (id,updates) => {
-    const task = db.tasks.find(t => t.id === id);
+    const task = db.tasks.findIndex(t => t.id === id);
+    console.log(task);
     if (task === -1){ return null};
     db.tasks[task] = {...db.tasks[task],...updates,id};
     return db.tasks[task];
